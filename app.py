@@ -146,8 +146,10 @@ st.markdown("""
 
 # ---------------- INPUT SECTION ----------------
 
-st.markdown('<div class="section-label">VIDEO SOURCE</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-label">VIDEO SOURCE</div>',
+    unsafe_allow_html=True
+)
 
 video_url = st.text_input(
     "YouTube video URL",
@@ -157,8 +159,10 @@ video_url = st.text_input(
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-st.markdown('<div class="section-label">SUMMARY LENGTH</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-label">SUMMARY LENGTH</div>',
+    unsafe_allow_html=True
+)
 
 summary_length = st.radio(
     "Choose summary length",
@@ -198,8 +202,7 @@ if summarize_button:
         progress_bar.empty()
 
         with st.spinner("Preparing your final summary..."):
-             final_summary = combine_summaries(summaries)
-             
+            final_summary = combine_summaries(summaries)
 
         st.success("Your summary is ready!")
 
@@ -220,9 +223,14 @@ if summarize_button:
                 st.markdown(f"**Chunk {i + 1}**")
                 st.write(summary)
 
-   except Exception as e:
-    st.error("An error occurred:")
-    st.code(f"{type(e).__name__}: {e}")
+    except ValueError as e:
+        st.error(str(e))
+
+    except Exception as e:
+        st.error("An error occurred:")
+        st.code(f"{type(e).__name__}: {e}")
+
+
 # ---------------- FOOTER ----------------
 
 st.markdown("""
