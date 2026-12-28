@@ -220,29 +220,9 @@ if summarize_button:
                 st.markdown(f"**Chunk {i + 1}**")
                 st.write(summary)
 
-    except ValueError as e:
-        st.error(str(e))
-
-    except Exception as e:
-        error_message = str(e).lower()
-
-        if "transcript" in error_message:
-            st.error(
-                "Could not retrieve the transcript. "
-                "This video may not have captions available."
-            )
-
-        elif "quota" in error_message or "429" in error_message:
-            st.error("Gemini API limit reached. Please wait before trying again.")
-
-        elif "api key" in error_message or "401" in error_message:
-            st.error("There is a problem with the Gemini API key.")
-
-        else:
-            st.error("Something went wrong while processing this video.")
-            st.caption(f"Technical details: {e}")
-
-
+   except Exception as e:
+    st.error("An error occurred:")
+    st.code(f"{type(e).__name__}: {e}")
 # ---------------- FOOTER ----------------
 
 st.markdown("""
